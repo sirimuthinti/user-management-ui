@@ -51,6 +51,6 @@
 
 ## Step 11: Testing and Final Touches
 - [x] Run the app locally
-- [ ] Test navigation, CRUD, responsiveness
-- [ ] Fix any bugs
-- [ ] Prepare for git push
+- [x] Test navigation, CRUD, responsiveness
+- [x] Fix any bugs
+- [x] Prepare for git push
