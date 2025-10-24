@@ -1,0 +1,4 @@
+- [x] Create ViewUserModal component to display user details
+- [x] Create EditUserModal component to edit user details
+- [x] Update Users.jsx to handle view and edit states, open modals on button clicks
+- [x] Update edit functionality to save changes to localStorage

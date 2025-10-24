@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import AddUserModal from '../components/AddUserModal';
+import ViewUserModal from '../components/ViewUserModal';
+import EditUserModal from '../components/EditUserModal';
 
 const Users = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const [viewUser, setViewUser] = useState(null);
+  const [editUser, setEditUser] = useState(null);
 
   useEffect(() => {
     const storedUsers = JSON.parse(localStorage.getItem('users')) || [];
@@ -17,6 +21,12 @@ const Users = () => {
     setUsers(newUsers);
     localStorage.setItem('users', JSON.stringify(newUsers));
     setShowModal(false);
+  };
+
+  const editUserDetails = (id, updatedUser) => {
+    const newUsers = users.map(user => user.id === id ? { ...user, ...updatedUser } : user);
+    setUsers(newUsers);
+    localStorage.setItem('users', JSON.stringify(newUsers));
   };
 
   const deleteUser = (id) => {
@@ -56,8 +66,8 @@ const Users = () => {
                 <td className="p-2">{user.name}</td>
                 <td className="p-2">{user.email}</td>
                 <td className="p-2 flex space-x-2">
-                  <button onClick={() => alert(`View: ${user.name}`)} className="text-blue-500">👁️</button>
-                  <button onClick={() => alert(`Edit: ${user.name}`)} className="text-yellow-500">✏️</button>
+                  <button onClick={() => setViewUser(user)} className="text-blue-500">👁️</button>
+                  <button onClick={() => setEditUser(user)} className="text-yellow-500">✏️</button>
                   <button onClick={() => deleteUser(user.id)} className="text-red-500">🗑️</button>
                 </td>
               </tr>
@@ -66,6 +76,8 @@ const Users = () => {
         </table>
       </div>
       {showModal && <AddUserModal onClose={() => setShowModal(false)} onAdd={addUser} />}
+      {viewUser && <ViewUserModal user={viewUser} onClose={() => setViewUser(null)} />}
+      {editUser && <EditUserModal user={editUser} onClose={() => setEditUser(null)} onEdit={editUserDetails} />}
     </div>
   );
 };

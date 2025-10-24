@@ -11,7 +11,19 @@ const MyProfile = () => {
     name: 'Dave Richards',
     email: 'dave@mail.com',
     phone: '+91 8332883854',
-    basicInfo: {},
+    basicInfo: {
+      firstName: 'Dave',
+      lastName: 'Richards',
+      email: 'dave@mail.com',
+      yearOfBirth: '1990',
+      gender: 'Male',
+      phone: '+91 8332883854',
+      alternatePhone: '',
+      address: '',
+      pincode: '',
+      domicileState: '',
+      domicileCountry: ''
+    },
     education: {},
     experience: {}
   });
