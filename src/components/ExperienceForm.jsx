@@ -7,11 +7,43 @@ const ExperienceForm = ({ profile, saveProfile }) => {
     { domain: '', subDomain: '', experience: '' }
   ]);
   const [linkedIn, setLinkedIn] = useState(profile.experience?.linkedIn || 'linkedin.com/in/mrbean');
-  const [resume, setResume] = useState(profile.experience?.resume || 'myresume.pdf');
+  const [resume, setResume] = useState(profile.experience?.resume || null);
+  const [resumeFileName, setResumeFileName] = useState(profile.experience?.resumeFileName || 'No resume uploaded');
 
   const handleSave = () => {
-    saveProfile({ ...profile, experience: { experiences, linkedIn, resume } });
+    saveProfile({ ...profile, experience: { experiences, linkedIn, resume, resumeFileName } });
     setIsEditing(false);
+  };
+
+  const handleFileUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setResume(e.target.result);
+        setResumeFileName(file.name);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleViewResume = () => {
+    if (resume) {
+      // Convert base64 data URL to blob for proper PDF viewing
+      const base64Data = resume.split(',')[1];
+      const mimeType = resume.split(';')[0].split(':')[1];
+      const byteCharacters = atob(base64Data);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: mimeType });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank');
+    } else {
+      alert('No resume uploaded yet.');
+    }
   };
 
   const updateExperience = (index, field, value) => {
@@ -79,10 +111,19 @@ const ExperienceForm = ({ profile, saveProfile }) => {
         </div>
         <div>
           <label className="block text-sm font-medium mb-1">Resume</label>
-          <div className="flex items-center">
-            <span className="flex-1 p-2 border rounded-l">{resume}</span>
-            <button className="p-2 bg-gray-200 border border-l-0 rounded-r">View</button>
-          </div>
+          {isEditing ? (
+            <input
+              type="file"
+              accept=".pdf,.doc,.docx"
+              onChange={handleFileUpload}
+              className="w-full p-2 border rounded"
+            />
+          ) : (
+            <div className="flex items-center">
+              <span className="flex-1 p-2 border rounded-l">{resumeFileName}</span>
+              <button onClick={handleViewResume} className="p-2 bg-gray-200 border border-l-0 rounded-r">View</button>
+            </div>
+          )}
         </div>
       </div>
       <div className="flex justify-end mt-4">
